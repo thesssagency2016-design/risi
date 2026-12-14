@@ -1,0 +1,33 @@
+name: Download Images
+
+on:
+  workflow_dispatch:   # Manual only (recommended)
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360   # 6 hours max
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl requests
+
+      - name: Run download script
+        run: python download_images.py
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: images-and-progress
+          path: |
+            downloaded_images/
+            completed_ids.txt
+          retention-days: 14
