@@ -1,12 +1,12 @@
 name: Download Images
 
 on:
-  workflow_dispatch:   # Manual only (recommended)
+  workflow_dispatch:          # Manual trigger only
 
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 360   # 6 hours max
+    timeout-minutes: 90       # Safe limit (20 downloads won't take this long)
 
     steps:
       - name: Checkout repository
@@ -26,8 +26,9 @@ jobs:
       - name: Upload results
         uses: actions/upload-artifact@v4
         with:
-          name: images-and-progress
+          name: images-and-logs
           path: |
             downloaded_images/
             completed_ids.txt
+            log.txt
           retention-days: 14
