@@ -14,7 +14,7 @@ OUTPUT_DIR = "downloaded_images"
 PROGRESS_FILE = "completed_ids.txt"
 LOG_FILE = "log.txt"
 BATCH_SIZE = 10
-MAX_DOWNLOADS_PER_RUN = 20
+MAX_DOWNLOADS_PER_RUN = 40          # ← Increased for faster finish
 
 # Human-like randomized delays
 MIN_DELAY = 2.8
@@ -139,9 +139,7 @@ def main():
         return
 
     df = pd.read_excel(EXCEL_FILE)
-
-    # Fix: remove leading/trailing spaces from column names
-    df.columns = df.columns.str.strip()
+    df.columns = df.columns.str.strip()   # Fix spaces in column names
 
     if not {"Full Name", "ID"}.issubset(df.columns):
         log("FATAL: Excel must have columns named 'Full Name' and 'ID'")
@@ -218,6 +216,7 @@ def main():
     log(f"Successful this run : {success}")
     log(f"Failed this run     : {failed}")
     log(f"Total completed     : {len(completed)}")
+    log(f"Still remaining     : {remaining - success}")
     log("=" * 70)
 
 
