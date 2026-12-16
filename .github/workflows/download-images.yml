@@ -2,29 +2,24 @@ name: Download Images
 
 on:
   schedule:
-    # Multiple odd-minute triggers spread across allowed hours (UTC)
-    # Avoids 01:00–06:59. Odd minutes reduce delay/drop chance.
-    - cron: "17 7 * * *"     # ~07:17
-    - cron: "41 9 * * *"     # ~09:41
-    - cron: "23 12 * * *"    # ~12:23
-    - cron: "07 15 * * *"    # ~15:07
-    - cron: "53 18 * * *"    # ~18:53
-    - cron: "29 21 * * *"    # ~21:29
-    - cron: "11 0 * * *"     # ~00:11
-  workflow_dispatch: {}        # Manual run always works
+    # Odd minutes across allowed hours (UTC)
+    - cron: "17 7 * * *"
+    - cron: "41 9 * * *"
+    - cron: "23 12 * * *"
+    - cron: "07 15 * * *"
+    - cron: "53 18 * * *"
+    - cron: "29 21 * * *"
+    - cron: "11 0 * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
 
-# Prevent overlapping runs
 concurrency:
   group: download-images
   cancel-in-progress: false
 
 jobs:
-  # --------------------------------------------------
-  # Step 1: Decide if we should run (lightweight)
-  # --------------------------------------------------
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -40,35 +35,32 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           DATE=$(date -u +%F)
-          echo "UTC date: $DATE"
+          echo "UTC Date: $DATE"
 
-          # Manual runs always proceed
+          # Manual runs always execute
           if [ "$EVENT" = "workflow_dispatch" ]; then
             echo "Manual trigger → running"
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          # Count how many successful run markers exist for today
-          # We allow up to 2 runs per day
-          MARKERS=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
+          # Get list of marker files for today
+          RESPONSE=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/contents/run_markers?ref=$REF" \
-            | grep -o "$DATE" | wc -l || echo 0)
+            "https://api.github.com/repos/$REPO/contents/run_markers?ref=$REF")
 
-          echo "Found $MARKERS run marker(s) for today"
+          # Count how many markers contain today's date
+          COUNT=$(echo "$RESPONSE" | grep -o "$DATE" | wc -l || echo 0)
+          echo "Found $COUNT marker(s) for today"
 
-          if [ "$MARKERS" -ge 2 ]; then
-            echo "Already ran twice today → skipping"
+          if [ "$COUNT" -ge 2 ]; then
+            echo "Already ran 2 times today → skipping"
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "Less than 2 runs today → running"
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
-  # --------------------------------------------------
-  # Step 2: Actual download job (only if needed)
-  # --------------------------------------------------
   download:
     needs: check
     if: needs.check.outputs.run == 'true'
@@ -90,12 +82,12 @@ jobs:
       - name: Run download script
         run: python download_images.py
 
-      - name: Create run marker + commit everything
+      - name: Create marker + commit results
         run: |
           DATE=$(date -u +%F)
-          TIME=$(date -u +%H%M)
+          TIME=$(date -u +%H%M%S)
           mkdir -p run_markers
-          echo "{\"date\":\"$DATE\",\"time\":\"$TIME\",\"run\":true}" > "run_markers/${DATE}_${TIME}.json"
+          echo "{\"date\":\"$DATE\",\"time\":\"$TIME\"}" > "run_markers/${DATE}_${TIME}.json"
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -107,9 +99,8 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Download images + logs ($DATE $TIME UTC)"
+          git commit -m "Download images ($DATE $TIME UTC)"
 
-          # Retry push a few times (handles rare race conditions)
           for i in 1 2 3 4 5; do
             if git pull --rebase --autostash origin "$GITHUB_REF_NAME" && \
                git push origin "HEAD:$GITHUB_REF_NAME"; then
