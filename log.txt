@@ -720,3 +720,66 @@
 [2026-12-16 19:20:58] Total completed     : 173
 [2026-12-16 19:20:58] Still remaining     : 13
 [2026-12-16 19:20:58] ======================================================================
+[2026-12-16 19:30:34] ======================================================================
+[2026-12-16 19:30:34] NEW RUN STARTED
+[2026-12-16 19:30:34] Max downloads this run: 40
+[2026-12-16 19:30:34] ======================================================================
+[2026-12-16 19:30:34] Total records     : 186
+[2026-12-16 19:30:34] Already completed : 173
+[2026-12-16 19:30:34] Remaining         : 13
+[2026-12-16 19:30:34] ----------------------------------------------------------------------
+[2026-12-16 19:30:34] --- Starting Batch 1 ---
+[2026-12-16 19:30:34] TRYING | AYUSHMAN BANERJEE | ID: 20140170
+[2026-12-16 19:30:35] ERROR 404 | AYUSHMAN BANERJEE | ID: 20140170 | Not Found
+[2026-12-16 19:30:39] Batch pause: sleeping 22.2 seconds...
+[2026-12-16 19:31:01] --- Starting Batch 2 ---
+[2026-12-16 19:31:01] TRYING | DISHARI DAS | ID: 20140203
+[2026-12-16 19:31:02] ERROR 404 | DISHARI DAS | ID: 20140203 | Not Found
+[2026-12-16 19:31:07] Batch pause: sleeping 33.7 seconds...
+[2026-12-16 19:31:41] --- Starting Batch 4 ---
+[2026-12-16 19:31:41] TRYING | TINNI  SAHA | ID: 20240084
+[2026-12-16 19:31:42] ERROR 404 | TINNI  SAHA | ID: 20240084 | Not Found
+[2026-12-16 19:31:46] Batch pause: sleeping 34.8 seconds...
+[2026-12-16 19:32:20] --- Starting Batch 6 ---
+[2026-12-16 19:32:20] TRYING | EENAKSHI  SAHA | ID: 20240269
+[2026-12-16 19:32:21] ERROR 404 | EENAKSHI  SAHA | ID: 20240269 | Not Found
+[2026-12-16 19:32:26] TRYING | PUNAM BHATTACHARYA | ID: 20160245
+[2026-12-16 19:32:27] ERROR 404 | PUNAM BHATTACHARYA | ID: 20160245 | Not Found
+[2026-12-16 19:32:32] Batch pause: sleeping 34.7 seconds...
+[2026-12-16 19:33:06] --- Starting Batch 9 ---
+[2026-12-16 19:33:06] TRYING | SASHREEK  GHOSE | ID: 20130179
+[2026-12-16 19:33:07] ERROR 404 | SASHREEK  GHOSE | ID: 20130179 | Not Found
+[2026-12-16 19:33:14] Batch pause: sleeping 31.1 seconds...
+[2026-12-16 19:33:45] --- Starting Batch 10 ---
+[2026-12-16 19:33:45] TRYING | AVARODEEP  GANGULY | ID: 20130057
+[2026-12-16 19:33:45] ERROR 404 | AVARODEEP  GANGULY | ID: 20130057 | Not Found
+[2026-12-16 19:33:52] Batch pause: sleeping 38.3 seconds...
+[2026-12-16 19:34:30] --- Starting Batch 13 ---
+[2026-12-16 19:34:30] TRYING | SUVAYAN  PAUL | ID: 20130235
+[2026-12-16 19:34:31] ERROR 404 | SUVAYAN  PAUL | ID: 20130235 | Not Found
+[2026-12-16 19:34:37] Batch pause: sleeping 23.2 seconds...
+[2026-12-16 19:35:00] --- Starting Batch 14 ---
+[2026-12-16 19:35:00] TRYING | JISHNU  CHAKRABORTY | ID: 20130119
+[2026-12-16 19:35:01] ERROR 404 | JISHNU  CHAKRABORTY | ID: 20130119 | Not Found
+[2026-12-16 19:35:06] Batch pause: sleeping 35.9 seconds...
+[2026-12-16 19:35:42] --- Starting Batch 16 ---
+[2026-12-16 19:35:42] TRYING | AAYAN JAISWAL | ID: 20130136
+[2026-12-16 19:35:42] ERROR 404 | AAYAN JAISWAL | ID: 20130136 | Not Found
+[2026-12-16 19:35:47] Batch pause: sleeping 38.2 seconds...
+[2026-12-16 19:36:26] --- Starting Batch 18 ---
+[2026-12-16 19:36:26] TRYING | ROHAN  AGARWAL | ID: 20120101
+[2026-12-16 19:36:26] ERROR 404 | ROHAN  AGARWAL | ID: 20120101 | Not Found
+[2026-12-16 19:36:30] Batch pause: sleeping 21.8 seconds...
+[2026-12-16 19:36:51] --- Starting Batch 19 ---
+[2026-12-16 19:36:51] TRYING | SOMSUVRA  SENGUPTA | ID: 20130040
+[2026-12-16 19:36:52] ERROR 404 | SOMSUVRA  SENGUPTA | ID: 20130040 | Not Found
+[2026-12-16 19:36:58] TRYING | UZMA  KHAN | ID: 20130069
+[2026-12-16 19:36:59] ERROR 404 | UZMA  KHAN | ID: 20130069 | Not Found
+[2026-12-16 19:37:02] ----------------------------------------------------------------------
+[2026-12-16 19:37:02] RUN FINISHED
+[2026-12-16 19:37:02] Attempted this run  : 13
+[2026-12-16 19:37:02] Successful this run : 0
+[2026-12-16 19:37:02] Failed this run     : 13
+[2026-12-16 19:37:02] Total completed     : 173
+[2026-12-16 19:37:02] Still remaining     : 13
+[2026-12-16 19:37:02] ======================================================================
